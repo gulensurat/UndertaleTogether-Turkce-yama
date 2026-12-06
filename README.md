@@ -1,8 +1,17 @@
-# UndertaleTogether-Turkce-yama
-UndertaleTogether modunun %85 kısmı Türkceye çevrildi
+# UndertaleTogether - Türkçe Yama
 
-Kurulum
+UndertaleTogether modunun **%85**'lik kısmı Türkçe'ye çevrildi. 
 
-"turkce.xdelta" yamasını "DeltaPatcher.exe" ile "Undertale/data.win" dosyasına uygulayın.
+> *Çeviri çalışmaları gönüllülük esasıyla devam etmektedir.*
 
-"lang" klasorunu "Undertale" klasorunun içine atın
+### 🛠️ Kurulum
+
+**1. Yamayı Uygulayın**
+`turcke.xdelta` dosyasını **DeltaPatcher.exe** ile orijinal `Undertale/data.win` dosyasına uygulayın.
+*(İşleme başlamadan önce `data.win` dosyanızın yedeğini almayı unutmayın.)*
+
+**2. Dil Dosyalarını Taşıyın**
+Proje klasöründeki `lang` klasörünü doğrudan `Undertale` oyun klasörünün içine atın.
+
+### 💬 Geri Bildirim
+Oyun içinde gözünüze çarpan eksik veya hatalı bir çeviri olursa, bu depo üzerinden "Issue" (Sorun) açarak bize bildirebilirsiniz.
