@@ -7,7 +7,7 @@ UndertaleTogether modunun **%85**'lik kısmı Türkçe'ye çevrildi.
 ### 🛠️ Kurulum
 
 **1. Yamayı Uygulayın**
-`turcke.xdelta` dosyasını **DeltaPatcher.exe** ile orijinal `Undertale/data.win` dosyasına uygulayın.
+`turcke.xdelta` dosyasını **DeltaPatcher.exe** ile Next Soul modu kurulu `Undertale/data.win` dosyasına uygulayın.
 *(İşleme başlamadan önce `data.win` dosyanızın yedeğini almayı unutmayın.)*
 
 **2. Dil Dosyalarını Taşıyın**
