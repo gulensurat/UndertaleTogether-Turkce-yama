@@ -1,6 +1,7 @@
 name: Otomatik Setup Derleyici
 
 on:
+ workflow_dispatch:
   push:
     tags:
       - 'v*' # Depoda 'v0.85', 'v1.0' gibi bir sürüm etiketi oluşturduğunuzda tetiklenir
