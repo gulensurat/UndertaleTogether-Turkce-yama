@@ -19,5 +19,6 @@ jobs:
 
       - name: Derlenen Setup dosyasını GitHub Releases'a yükle
         uses: softprops/action-gh-release@v2
+        if: github.ref_type == 'tag'
         with:
           files: installer/Output/*.exe
