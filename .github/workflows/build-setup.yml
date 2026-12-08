@@ -1,0 +1,25 @@
+name: Otomatik Setup Derleyici
+
+on:
+  push:
+    tags:
+      - 'v*' # Depoda 'v0.85', 'v1.0' gibi bir sürüm etiketi oluşturduğunuzda tetiklenir
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Depo dosyalarını indir
+        uses: actions/checkout@v4
+
+      - name: Inno Setup ile .exe derle
+        uses: Minionguyjpro/Inno-Setup-Action@v1.2.2
+        with:
+          path: installer/setup.iss
+
+      - name: Derlenen Setup dosyasını GitHub Releases'a yükle
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/*.exe
