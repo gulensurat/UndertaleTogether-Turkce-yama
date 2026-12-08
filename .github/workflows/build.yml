@@ -1,0 +1,60 @@
+name: Build and release installer
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout installer project
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream translation payload
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/gulensurat/UndertaleTogether-Turkce-yama.git upstream
+          New-Item -ItemType Directory -Force -Path payload | Out-Null
+          Copy-Item upstream/turkce.xdelta payload/turkce.xdelta
+          Copy-Item upstream/lang payload/lang -Recurse
+
+      - name: Validate inputs
+        shell: pwsh
+        run: |
+          $required = @("tools/xdelta3.exe", "payload/turkce.xdelta")
+          foreach ($file in $required) {
+            if (!(Test-Path $file)) { throw "Required input missing: $file" }
+          }
+          if (!(Get-ChildItem "payload/lang" -Recurse -File -ErrorAction SilentlyContinue)) {
+            throw "Upstream lang directory is empty."
+          }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "installer\setup.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UndertaleTogether-Turkce-Setup
+          path: dist/UndertaleTogether-Turkce-Setup.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/UndertaleTogether-Turkce-Setup.exe
+          generate_release_notes: true
